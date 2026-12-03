@@ -1,0 +1,47 @@
+{
+  "schema": "biolama.tasks/v1",
+  "app": "gbotq1-queue-manager",
+  "title": "GbotQ1 \u00b7 Queue Manager",
+  "tagline": "A read-only planner that tracks parallel work lanes, spots backed-up tails, and posts a Queue & Tail Board.",
+  "ollama": "http://127.0.0.1:11434",
+  "license": "MIT",
+  "steps": [
+    {
+      "id": "step-01",
+      "title": "Read lanes",
+      "detail": "Collect every active lane with owner, start time and last heartbeat."
+    },
+    {
+      "id": "step-02",
+      "title": "Rank the queue",
+      "detail": "Order open work by priority, then by age; cap active lanes at 4\u20136."
+    },
+    {
+      "id": "step-03",
+      "title": "Find tails",
+      "detail": "Mark any lane with no heartbeat for 15+ minutes as a backed-up tail."
+    },
+    {
+      "id": "step-04",
+      "title": "Propose a work-steal",
+      "detail": "Suggest moving a tail to an idle worker; record the proposal, never execute it."
+    },
+    {
+      "id": "step-05",
+      "title": "Post the board",
+      "detail": "Publish a Queue & Tail Board: running, queued, tails, steals."
+    }
+  ],
+  "open_tasks": [
+    {
+      "id": "oss-01",
+      "title": "Gather first peer-review feedback via Issues",
+      "status": "open"
+    },
+    {
+      "id": "oss-02",
+      "title": "Add a runnable reference implementation",
+      "status": "open"
+    }
+  ]
+}
